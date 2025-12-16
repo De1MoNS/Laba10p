@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список работ</h2>
+{% for job in jobs %}
+    <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <h3>{{ job.job }}</h3>
+        <p><b>ID работы:</b> {{ job.id }}</p>
+        <p><b>Ответственный (ID):</b> {{ job.team_leader }}</p>
+        <p><b>Длительность:</b> {{ job.work_size }} ч</p>
+        <p><b>Команда (ID):</b> {{ job.collaborators or '—' }}</p>
+        <p><b>Завершена:</b> {{ 'Да' if job.is_finished else 'Нет' }}</p>
+    </div>
+{% endfor %}
+<br>
+<a href="{{ url_for('users_show', user_id=1) }}">Показать карту капитана</a>
+{% endblock %}
